@@ -189,12 +189,19 @@ assert.equal(typeof mod.apply, 'function')
 const cleanups = []
 const slotRegs = []
 let tabTypeDef = null
+const registeredDicts = {}
 const fakeClientCtx = {
   locale: {
-    register() { return () => {} },
+    register(ns, dicts) { Object.assign(registeredDicts, dicts); return () => {} },
     getSnapshot() { return { active: 'zh', revision: 1 } },
     subscribe() { return () => {} },
-    bind() { return (key) => key },
+    bind(ns) {
+      return (key) => {
+        // Mirror host behavior: missing key returns the raw key string.
+        const template = registeredDicts[key] ?? registeredDicts.zh?.[key] ?? key
+        return template
+      }
+    },
   },
   slots: {
     inject(name, cb) {
@@ -226,6 +233,12 @@ assert.ok(tabTypeDef, 'client apply must register a right-sidebar tab type')
 assert.equal(tabTypeDef.kind, 'miemie-subagent-tree')
 assert.equal(tabTypeDef.id, 'dsh-miemie-subagentsidebar')
 assert.ok(!tabTypeDef.keepMounted, 'keepMounted must not be true (defaults to false)')
+const zhTitle = tabTypeDef.title('')
+assert.equal(zhTitle, '子代理树', `tab/guide title must render 子代理树, got: ${zhTitle}`)
+const zhDesc = tabTypeDef.guide[0].description()
+assert.ok(zhDesc && !zhDesc.startsWith('panel.'), `guide description must not be a raw key, got: ${zhDesc}`)
+const zhGuideTitle = tabTypeDef.guide[0].title()
+assert.equal(zhGuideTitle, '子代理树')
 assert.equal(slotRegs.length, 1)
 assert.equal(slotRegs[0].name, 'sidebar.right.pane.tab')
 assert.equal(slotRegs[0].key, 'dsh-miemie-subagentsidebar')
