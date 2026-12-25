@@ -1,0 +1,4 @@
+- insert:
+    - id: miemie-subagentsidebar
+      name: 'dsh-miemie-subagentsidebar'
+      config: {}

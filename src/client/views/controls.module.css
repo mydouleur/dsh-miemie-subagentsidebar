@@ -1,0 +1,95 @@
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, currentColor);
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.iconButton:hover:not(:disabled) {
+  background: var(--dsw-alias-bg-layer-3, rgba(127, 127, 127, 0.12));
+  color: var(--dsw-alias-label-primary, currentColor);
+}
+
+.iconButton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sm {
+  width: 24px;
+  height: 24px;
+}
+
+.md {
+  width: 28px;
+  height: 28px;
+}
+
+.actionButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 6px;
+  font: var(--dsw-font-xxs-12, 12px/1.4 system-ui, sans-serif);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.outline {
+  border: 1px solid var(--dsw-alias-border-l2, rgba(127, 127, 127, 0.35));
+  background: var(--dsw-alias-bg-layer-1, transparent);
+  color: var(--dsw-alias-label-primary, currentColor);
+}
+
+.outline:hover:not(:disabled) {
+  background: var(--dsw-alias-bg-layer-3, rgba(127, 127, 127, 0.1));
+}
+
+.primary {
+  border: 1px solid var(--dsw-alias-state-business-primary, #4d6bfe);
+  background: var(--dsw-alias-state-business-primary, #4d6bfe);
+  color: var(--dsw-alias-text-on-primary, #fff);
+}
+
+.ghost {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, currentColor);
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--dsw-alias-bg-layer-3, rgba(127, 127, 127, 0.12));
+  color: var(--dsw-alias-label-primary, currentColor);
+}
+
+.actionButton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.notice {
+  padding: 12px;
+  font: var(--dsw-font-xxs-12, 12px/1.5 system-ui, sans-serif);
+  color: var(--dsw-alias-label-tertiary, currentColor);
+}
+
+.error {
+  color: var(--dsw-alias-state-error-primary, #e5484d);
+}
+
+.loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dsw-alias-label-tertiary, currentColor);
+  font: var(--dsw-font-xxs-12, 12px/1.4 system-ui, sans-serif);
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Miemie subagent tree",
+    "description": "Open from the official right Sidebar's + or Start guide via the \"Miemie subagent tree\" card. Shows the current Session's subagent hierarchy as a live topology graph (default) or an indentation tree with running state, current tool and latest output summaries, token usage, and duration, plus automatic folding of settled branches. Click any node card for details and to open that subagent's full transcript in the sidebar, a split pane, or the main view. Reads official Session projections and read-only event snapshots only; never mutates sessions or job_output cursors. Uses default keepMounted=false so leaving the tab unmounts the view and stops polling, never mounts onto document.body, and adds nothing to the Plugins or Settings pages."
+  }
+}

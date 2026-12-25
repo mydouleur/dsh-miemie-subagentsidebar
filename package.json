@@ -1,0 +1,71 @@
+{
+  "name": "dsh-miemie-subagentsidebar",
+  "version": "0.1.0",
+  "description": "Miemie Subagent Sidebar: standalone subagent topology graph and tree view in the official DSH right sidebar, with live tool/text summaries, token & duration metrics, and one-click transcript jump.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mydouleur/dsh-miemie-subagentsidebar.git"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.5",
+    "node": ">=22.19.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.client.json --noEmit && tsc -p tsconfig.host.json --noEmit",
+    "build:host": "node scripts/build-host.mjs",
+    "build:client": "tsdown",
+    "build": "node scripts/build-host.mjs && tsdown",
+    "test": "node scripts/smoke-test.mjs",
+    "check": "pnpm run typecheck && pnpm run build && node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "clsx": "2.1.1",
+    "esbuild": "^0.25.0",
+    "lightningcss": "1.33.0",
+    "react": "^19.0.0",
+    "tsdown": "0.23.7",
+    "typescript": "5.9.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  }
+}
